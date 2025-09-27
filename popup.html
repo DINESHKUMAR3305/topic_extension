@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h3>🧠 AI Text Summarizer</h3>
+            <div class="status" id="status">
+                <span class="status-dot"></span>
+                <span class="status-text">Connecting...</span>
+            </div>
+        </div>
+        
+        <div class="server-config">
+            <label>Server Connection:</label>
+            <select id="serverSelector">
+                <option value="https://summary-production-d21e.up.railway.app">Railway Cloud Server</option>
+                <option value="http://localhost:5000">Local Development Server</option>
+            </select>
+        </div>
+        
+        <textarea id="inputText" placeholder="Paste your text here for summarization..."></textarea>
+        
+        <div class="controls">
+            <button id="analyzeBtn" class="primary-btn" disabled>
+                <span class="btn-text">Analyze Text</span>
+                <span class="btn-spinner" style="display: none;">⏳</span>
+            </button>
+            <button id="clearBtn" class="secondary-btn">Clear</button>
+        </div>
+        
+        <div class="loading-indicator" id="loadingIndicator" style="display: none;">
+            <div class="spinner"></div>
+            <span>Analyzing text...</span>
+        </div>
+        
+        <div class="result-container" id="resultContainer">
+            <div class="result-header">
+                <h4>Summary Result:</h4>
+                <button id="copyBtn" class="icon-btn" title="Copy summary">📋</button>
+            </div>
+            <div id="result" class="result"></div>
+        </div>
+        
+        <div class="footer">
+            <small>Powered by AI • Railway Cloud</small>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
